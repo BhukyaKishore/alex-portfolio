@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MHK HR Portal — One Portal. Every People Process, Simplified." />
+  <title>MHK HR Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Custom Properties ─── */
+    :root {
+      --navy:       #0F172A;
+      --navy-mid:   #1E293B;
+      --indigo:     #4F46E5;
+      --indigo-lt:  #6366F1;
+      --indigo-dk:  #3730A3;
+      --bg:         #F8FAFC;
+      --bg-card:    #FFFFFF;
+      --emerald:    #10B981;
+      --emerald-dk: #059669;
+      --violet:     #7C3AED;
+      --violet-dk:  #6D28D9;
+      --amber:      #F59E0B;
+      --amber-dk:   #D97706;
+      --text-dark:  #0F172A;
+      --text-mid:   #334155;
+      --text-soft:  #64748B;
+      --border:     #E2E8F0;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:  0 10px 40px rgba(0,0,0,.14);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+    button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+    input  { font-family: inherit; }
+
+    /* ─── Utility ─── */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    /* ─── Scroll-reveal animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ════════════════════════════════
+       NAV
+    ════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: box-shadow var(--transition);
+    }
+    #nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.35); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-lt));
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+    }
+    .nav-cta {
+      background: var(--indigo) !important;
+      color: #fff !important;
+      padding: 7px 18px !important;
+    }
+    .nav-cta:hover {
+      background: var(--indigo-lt) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px; height: 36px;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .hamburger:hover { background: rgba(255,255,255,.1); }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: rgba(255,255,255,.85);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+      margin-inline: auto;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 12px 24px 20px;
+      gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: rgba(255,255,255,.8);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+    .mobile-nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a1060 50%, var(--indigo-dk) 100%);
+      padding: 120px 24px 80px;
+    }
+
+    /* Animated gradient orbs */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,70,229,.30) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      animation: orb-float 8s ease-in-out infinite alternate;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,.20) 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      animation: orb-float 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes orb-float {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79,70,229,.25);
+      border: 1px solid rgba(99,102,241,.4);
+      color: #a5b4fc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .6; transform: scale(1.4); }
+    }
+
+    .hero-headline {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero-headline span {
+      background: linear-gradient(90deg, #a5b4fc, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.65);
+      max-width: 600px;
+      margin-inline: auto;
+      margin-bottom: 44px;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 15px 36px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 0 0 0 rgba(79,70,229,.6);
+      animation: glow-pulse 2.5s infinite;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .hero-cta:hover {
+      background: var(--indigo-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(79,70,229,.5);
+      animation: none;
+    }
+    @keyframes glow-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(79,70,229,.6); }
+      70%  { box-shadow: 0 0 0 16px rgba(79,70,229,0); }
+      100% { box-shadow: 0 0 0 0 rgba(79,70,229,0); }
+    }
+    .hero-cta svg { width: 18px; height: 18px; transition: transform var(--transition); }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 16px; height: 16px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ════════════════════════════════
+       SECTION SHARED
+    ════════════════════════════════ */
+    section { padding: 96px 0; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-soft);
+      max-width: 560px;
+      line-height: 1.72;
+    }
+
+    /* ════════════════════════════════
+       FEATURES
+    ════════════════════════════════ */
+    #features { background: var(--bg); }
+
+    .features-header { margin-bottom: 60px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top-bar {
+      height: 5px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .card-hr    .card-top-bar { background: linear-gradient(90deg, var(--emerald), #34d399); }
+    .card-admin .card-top-bar { background: linear-gradient(90deg, var(--violet), #a78bfa); }
+    .card-emp   .card-top-bar { background: linear-gradient(90deg, var(--amber), #fcd34d); }
+
+    .card-body { padding: 32px 32px 36px; }
+
+    .card-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .card-hr    .card-icon { background: rgba(16,185,129,.12); }
+    .card-admin .card-icon { background: rgba(124,58,237,.12); }
+    .card-emp   .card-icon { background: rgba(245,158,11,.12); }
+
+    .card-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .card-hr    .card-role { color: var(--emerald); }
+    .card-admin .card-role { color: var(--violet); }
+    .card-emp   .card-role { color: var(--amber-dk); }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .card-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .card-features li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .card-hr    .card-features li::before { background: var(--emerald); }
+    .card-admin .card-features li::before { background: var(--violet); }
+    .card-emp   .card-features li::before { background: var(--amber); }
+
+    .card-learn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 28px;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--transition), gap var(--transition);
+    }
+    .card-hr    .card-learn { color: var(--emerald); }
+    .card-admin .card-learn { color: var(--violet); }
+    .card-emp   .card-learn { color: var(--amber-dk); }
+    .card-learn:hover { border-color: currentColor; gap: 10px; }
+
+    /* ════════════════════════════════
+       LOGIN SECTION
+    ════════════════════════════════ */
+    #login {
+      background: linear-gradient(180deg, var(--bg) 0%, #EEF2FF 100%);
+    }
+
+    .login-header { margin-bottom: 60px; }
+
+    .demo-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 36px;
+      font-size: 0.9rem;
+      color: #92400E;
+    }
+    .demo-notice strong { color: #78350F; }
+    .demo-creds {
+      background: #FEF3C7;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .login-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-card-header {
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .login-hr-hdr    { background: linear-gradient(135deg, var(--emerald), var(--emerald-dk)); }
+    .login-admin-hdr { background: linear-gradient(135deg, var(--violet), var(--violet-dk)); }
+    .login-emp-hdr   { background: linear-gradient(135deg, var(--amber), var(--amber-dk)); }
+
+    .login-card-hdr-title {
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .login-card-hdr-icon {
+      font-size: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .login-card-body { padding: 28px; }
+
+    .login-desc {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .badge-hr    { background: rgba(16,185,129,.1);  color: var(--emerald-dk); border: 1px solid rgba(16,185,129,.25); }
+    .badge-admin { background: rgba(124,58,237,.1);  color: var(--violet-dk);  border: 1px solid rgba(124,58,237,.25); }
+    .badge-emp   { background: rgba(245,158,11,.1);  color: var(--amber-dk);   border: 1px solid rgba(245,158,11,.25); }
+
+    .login-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: 0.03em;
+    }
+    .form-field input {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--bg);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-field input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+      background: #fff;
+    }
+
+    .login-btn {
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 6px;
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .login-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .login-btn:active { transform: translateY(0); }
+    .btn-hr    { background: linear-gradient(135deg, var(--emerald), var(--emerald-dk)); }
+    .btn-admin { background: linear-gradient(135deg, var(--violet), var(--violet-dk)); }
+    .btn-emp   { background: linear-gradient(135deg, var(--amber), var(--amber-dk)); }
+
+    .login-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 500;
+      display: none;
+      animation: fade-in-up 0.3s ease;
+    }
+    .login-feedback.success {
+      display: block;
+      background: rgba(16,185,129,.1);
+      border: 1px solid rgba(16,185,129,.3);
+      color: #065f46;
+    }
+    .login-feedback.error {
+      display: block;
+      background: rgba(239,68,68,.08);
+      border: 1px solid rgba(239,68,68,.25);
+      color: #991b1b;
+    }
+    @keyframes fade-in-up {
+      from { opacity:0; transform: translateY(6px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ════════════════════════════════
+       ABOUT
+    ════════════════════════════════ */
+    #about {
+      background: var(--navy);
+      text-align: center;
+    }
+    .about-inner { max-width: 700px; margin-inline: auto; }
+    .about-label { color: #a5b4fc; }
+    .about-title {
+      color: #fff;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .about-text {
+      color: rgba(255,255,255,.6);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+    .about-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,.45);
+      margin-top: 4px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .stat-hr    .stat-number { color: var(--emerald); }
+    .stat-admin .stat-number { color: #c4b5fd; }
+    .stat-emp   .stat-number { color: #fcd34d; }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    #footer {
+      background: #060D1A;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .footer-logo .nav-logo-badge {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-lt));
+    }
+    .footer-tagline {
+      color: rgba(255,255,255,.4);
+      font-size: 0.88rem;
+    }
+    .footer-divider {
+      width: 40px; height: 1px;
+      background: rgba(255,255,255,.1);
+    }
+    .footer-copy {
+      color: rgba(255,255,255,.25);
+      font-size: 0.8rem;
+    }
+
+    /* ════════════════════════════════
+       DASHBOARD OVERLAY
+    ════════════════════════════════ */
+    .dashboard-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      animation: fade-in 0.35s ease;
+    }
+    .dashboard-overlay.active { display: flex; }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .dash-hr    { background: linear-gradient(160deg, #0d2232 0%, #0a1f1a 100%); }
+    .dash-admin { background: linear-gradient(160deg, #120a2e 0%, #0f172a 100%); }
+    .dash-emp   { background: linear-gradient(160deg, #1f1300 0%, #0f172a 100%); }
+
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      height: 64px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      flex-shrink: 0;
+    }
+    .dash-topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .dash-logout {
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.8);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+    }
+    .dash-logout:hover {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+    }
+
+    .dash-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      gap: 40px;
+    }
+
+    .dash-welcome { text-align: center; }
+    .dash-welcome h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .dash-welcome p {
+      color: rgba(255,255,255,.5);
+      font-size: 0.95rem;
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .dash-stat-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .dash-stat-card:hover {
+      background: rgba(255,255,255,.09);
+      transform: translateY(-3px);
+    }
+    .dash-stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .dash-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.4);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .dash-hr    .dash-stat-value { color: #6ee7b7; }
+    .dash-admin .dash-stat-value { color: #c4b5fd; }
+    .dash-emp   .dash-stat-value { color: #fcd34d; }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      section { padding: 72px 0; }
+
+      .features-grid,
+      .login-grid { grid-template-columns: 1fr; }
+
+      .about-stats { gap: 32px; }
+
+      .dash-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta { padding: 13px 28px; font-size: 0.95rem; }
+      .dash-stats { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .dash-stat-value { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header role="banner">
+    <nav id="nav" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="MHK HR Portal home">
+          <span class="nav-logo-badge" aria-hidden="true">MHK</span>
+          HR Portal
+        </a>
+        <ul class="nav-links" role="list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#login">Login</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#login" class="nav-cta">Access Portal</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#login"    class="mobile-link">Login</a>
+        <a href="#about"    class="mobile-link">About</a>
+        <a href="#login"    class="mobile-link">Access Portal</a>
+      </nav>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-tag" aria-label="Platform status: Live">Platform Live</div>
+        <h1 class="hero-headline" id="hero-heading">
+          One Portal.<br /><span>Every People Process,</span> Simplified.
+        </h1>
+        <p class="hero-sub">
+          MHK HR Portal brings HR teams, administrators, and employees onto a single, unified platform — so less time is spent on paperwork and more on what matters.
+        </p>
+        <a href="#login" class="hero-cta" aria-label="Access your MHK HR Portal">
+          Access Your Portal
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+        Scroll
+      </div>
+    </section>
+
+    <!-- ══════════ FEATURES ══════════ -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="features-header reveal">
+          <span class="section-label">Role-Based Capabilities</span>
+          <h2 class="section-title" id="features-heading">Built for every person<br />on your team.</h2>
+          <p class="section-sub">Each role gets the exact tools they need — nothing more, nothing less. Purpose-built views for HR, Admins, and Employees.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- HR Card -->
+          <article class="feature-card card-hr reveal reveal-delay-1" aria-label="HR role features">
+            <div class="card-top-bar" role="presentation"></div>
+            <div class="card-body">
+              <div class="card-icon" aria-hidden="true">&#x1F465;</div>
+              <p class="card-role">HR Manager</p>
+              <h3 class="card-title">People & Workforce Management</h3>
+              <ul class="card-features" aria-label="HR features list">
+                <li>Centralize and manage all employee records in one place</li>
+                <li>Review, approve, or decline leave requests instantly</li>
+                <li>Run payroll with accuracy and full audit visibility</li>
+                <li>Onboard new hires with structured, step-by-step workflows</li>
+              </ul>
+              <a href="#login" class="card-learn" aria-label="Learn more about HR features">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Admin Card -->
+          <article class="feature-card card-admin reveal reveal-delay-2" aria-label="Admin role features">
+            <div class="card-top-bar" role="presentation"></div>
+            <div class="card-body">
+              <div class="card-icon" aria-hidden="true">&#x1F6E1;&#xFE0F;</div>
+              <p class="card-role">Administrator</p>
+              <h3 class="card-title">System Control & Compliance</h3>
+              <ul class="card-features" aria-label="Admin features list">
+                <li>Configure system settings to match your organization's structure</li>
+                <li>Manage user accounts, roles, and permissions with precision</li>
+                <li>Control access at every level with granular access control tools</li>
+                <li>Generate detailed reports to support compliance and decisions</li>
+              </ul>
+              <a href="#login" class="card-learn" aria-label="Learn more about Admin features">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Employee Card -->
+          <article class="feature-card card-emp reveal reveal-delay-3" aria-label="Employee role features">
+            <div class="card-top-bar" role="presentation"></div>
+            <div class="card-body">
+              <div class="card-icon" aria-hidden="true">&#x1FABA;</div>
+              <p class="card-role">Employee</p>
+              <h3 class="card-title">Self-Service & Transparency</h3>
+              <ul class="card-features" aria-label="Employee features list">
+                <li>View and download payslips anytime, anywhere</li>
+                <li>Submit and track leave applications without chasing approvals</li>
+                <li>Keep your personal profile up to date in seconds</li>
+                <li>Stay informed with company announcements the moment they go live</li>
+              </ul>
+              <a href="#login" class="card-learn" aria-label="Learn more about Employee features">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LOGIN ══════════ -->
+    <section id="login" aria-labelledby="login-heading">
+      <div class="container">
+        <div class="login-header reveal">
+          <span class="section-label">Secure Access</span>
+          <h2 class="section-title" id="login-heading">Your Role. Your Access.<br />Your Portal.</h2>
+          <p class="section-sub">MHK HR Portal provides dedicated login experiences for each role — so every user lands exactly where they need to be, with only the tools relevant to them.</p>
+        </div>
+
+        <!-- Demo credentials notice -->
+        <div class="demo-notice reveal" role="note" aria-label="Demo login credentials">
+          <strong>🔑 Demo Credentials</strong>
+          <span class="demo-creds"><b>HR:</b> hr_user / hr2026</span>
+          <span class="demo-creds"><b>Admin:</b> admin_user / admin2026</span>
+          <span class="demo-creds"><b>Employee:</b> emp_user / emp2026</span>
+        </div>
+
+        <div class="login-grid">
+
+          <!-- HR Login -->
+          <div class="login-card reveal reveal-delay-1">
+            <div class="login-card-header login-hr-hdr">
+              <h3 class="login-card-hdr-title">HR Login</h3>
+              <span class="login-card-hdr-icon" aria-hidden="true">&#x1F465;</span>
+            </div>
+            <div class="login-card-body">
+              <span class="login-badge badge-hr">HR Manager</span>
+              <p class="login-desc">Built for people teams. Manage records, process leave, run payroll, and guide new hires through onboarding — all from one dashboard.</p>
+              <form class="login-form" id="form-hr" novalidate aria-label="HR login form">
+                <div class="form-field">
+                  <label for="hr-username">Username</label>
+                  <input type="text" id="hr-username" name="username" placeholder="hr_user" autocomplete="username" aria-required="true" />
+                </div>
+                <div class="form-field">
+                  <label for="hr-password">Password</label>
+                  <input type="password" id="hr-password" name="password" placeholder="Enter password" autocomplete="current-password" aria-required="true" />
+                </div>
+                <button type="submit" class="login-btn btn-hr">Login to HR Portal</button>
+              </form>
+              <div class="login-feedback" id="fb-hr" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Admin Login -->
+          <div class="login-card reveal reveal-delay-2">
+            <div class="login-card-header login-admin-hdr">
+              <h3 class="login-card-hdr-title">Admin Login</h3>
+              <span class="login-card-hdr-icon" aria-hidden="true">&#x1F6E1;&#xFE0F;</span>
+            </div>
+            <div class="login-card-body">
+              <span class="login-badge badge-admin">Administrator</span>
+              <p class="login-desc">Built for system owners. Configure the platform, manage users, enforce access controls, and pull the reports that keep your organization running cleanly.</p>
+              <form class="login-form" id="form-admin" novalidate aria-label="Admin login form">
+                <div class="form-field">
+                  <label for="admin-username">Username</label>
+                  <input type="text" id="admin-username" name="username" placeholder="admin_user" autocomplete="username" aria-required="true" />
+                </div>
+                <div class="form-field">
+                  <label for="admin-password">Password</label>
+                  <input type="password" id="admin-password" name="password" placeholder="Enter password" autocomplete="current-password" aria-required="true" />
+                </div>
+                <button type="submit" class="login-btn btn-admin">Login to Admin Panel</button>
+              </form>
+              <div class="login-feedback" id="fb-admin" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Employee Login -->
+          <div class="login-card reveal reveal-delay-3">
+            <div class="login-card-header login-emp-hdr">
+              <h3 class="login-card-hdr-title">Employee Login</h3>
+              <span class="login-card-hdr-icon" aria-hidden="true">&#x1FABA;</span>
+            </div>
+            <div class="login-card-body">
+              <span class="login-badge badge-emp">Employee</span>
+              <p class="login-desc">Built for every team member. View payslips, apply for leave, update your details, and stay connected with the latest company news.</p>
+              <form class="login-form" id="form-emp" novalidate aria-label="Employee login form">
+                <div class="form-field">
+                  <label for="emp-username">Username</label>
+                  <input type="text" id="emp-username" name="username" placeholder="emp_user" autocomplete="username" aria-required="true" />
+                </div>
+                <div class="form-field">
+                  <label for="emp-password">Password</label>
+                  <input type="password" id="emp-password" name="password" placeholder="Enter password" autocomplete="current-password" aria-required="true" />
+                </div>
+                <button type="submit" class="login-btn btn-emp">Login to Employee Portal</button>
+              </form>
+              <div class="login-feedback" id="fb-emp" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-inner reveal">
+          <span class="section-label about-label">Our Mission</span>
+          <h2 class="about-title" id="about-heading">Workplace tools that respect people's time.</h2>
+          <p class="about-text">
+            MHK is committed to building workplace tools that respect people's time. The MHK HR Portal was designed to remove friction from everyday HR processes — giving each team member, regardless of role, a clear and confident path through the tasks that matter most to them.
+          </p>
+          <div class="about-stats" role="list" aria-label="Platform statistics">
+            <div class="stat-item stat-hr" role="listitem">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Unified Roles</div>
+            </div>
+            <div class="stat-item stat-admin" role="listitem">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Role-Specific Access</div>
+            </div>
+            <div class="stat-item stat-emp" role="listitem">
+              <div class="stat-number">Zero</div>
+              <div class="stat-label">Unnecessary Friction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="nav-logo-badge" aria-hidden="true">MHK</span>
+          MHK HR Portal
+        </div>
+        <p class="footer-tagline">Simplifying work, for everyone.</p>
+        <div class="footer-divider" role="separator"></div>
+        <p class="footer-copy">&copy; 2026 MHK. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ DASHBOARD OVERLAYS ══════════ -->
+
+  <!-- HR Dashboard -->
+  <div class="dashboard-overlay dash-hr" id="dash-hr" role="dialog" aria-modal="true" aria-label="HR Dashboard" aria-hidden="true">
+    <div class="dash-topbar">
+      <div class="dash-topbar-logo">
+        <span class="nav-logo-badge" aria-hidden="true">MHK</span>
+        MHK HR Portal
+      </div>
+      <button class="dash-logout" onclick="logout('dash-hr')" aria-label="Logout from HR Dashboard">Logout</button>
+    </div>
+    <div class="dash-body">
+      <div class="dash-welcome">
+        <h2>Welcome, HR Manager!</h2>
+        <p>You are viewing the HR Dashboard. Here is your live snapshot.</p>
+      </div>
+      <div class="dash-stats" role="list" aria-label="HR Dashboard statistics">
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">142</div>
+          <div class="dash-stat-label">Total Employees</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">8</div>
+          <div class="dash-stat-label">Leave Requests</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">3</div>
+          <div class="dash-stat-label">New Hires</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">&#x20B9;2.4M</div>
+          <div class="dash-stat-label">Payroll This Month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="dashboard-overlay dash-admin" id="dash-admin" role="dialog" aria-modal="true" aria-label="Admin Dashboard" aria-hidden="true">
+    <div class="dash-topbar">
+      <div class="dash-topbar-logo">
+        <span class="nav-logo-badge" aria-hidden="true">MHK</span>
+        MHK HR Portal
+      </div>
+      <button class="dash-logout" onclick="logout('dash-admin')" aria-label="Logout from Admin Dashboard">Logout</button>
+    </div>
+    <div class="dash-body">
+      <div class="dash-welcome">
+        <h2>Welcome, Administrator!</h2>
+        <p>You are viewing the Admin Panel. Platform health is nominal.</p>
+      </div>
+      <div class="dash-stats" role="list" aria-label="Admin Dashboard statistics">
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">12</div>
+          <div class="dash-stat-label">Active Users</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">3</div>
+          <div class="dash-stat-label">Roles Configured</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">99.8%</div>
+          <div class="dash-stat-label">Uptime</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">5</div>
+          <div class="dash-stat-label">Pending Approvals</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Dashboard -->
+  <div class="dashboard-overlay dash-emp" id="dash-emp" role="dialog" aria-modal="true" aria-label="Employee Dashboard" aria-hidden="true">
+    <div class="dash-topbar">
+      <div class="dash-topbar-logo">
+        <span class="nav-logo-badge" aria-hidden="true">MHK</span>
+        MHK HR Portal
+      </div>
+      <button class="dash-logout" onclick="logout('dash-emp')" aria-label="Logout from Employee Portal">Logout</button>
+    </div>
+    <div class="dash-body">
+      <div class="dash-welcome">
+        <h2>Welcome!</h2>
+        <p>You are viewing your Employee Portal. Everything you need, right here.</p>
+      </div>
+      <div class="dash-stats" role="list" aria-label="Employee Dashboard statistics">
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">18 days</div>
+          <div class="dash-stat-label">Leave Balance</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">Apr 1</div>
+          <div class="dash-stat-label">Next Payslip</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">3 New</div>
+          <div class="dash-stat-label">Announcements</div>
+        </div>
+        <div class="dash-stat-card" role="listitem">
+          <div class="dash-stat-value">95%</div>
+          <div class="dash-stat-label">Profile Complete</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ JAVASCRIPT ══════════ -->
+  <script>
+    /* ─── Nav scroll shadow ─── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    /* ─── Hamburger menu ─── */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileNav   = document.getElementById('mobile-nav');
+    const mobileLinks = mobileNav.querySelectorAll('.mobile-link');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ─── Scroll-reveal ─── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ─── Login logic ─── */
+    const credentials = {
+      hr:    { username: 'hr_user',    password: 'hr2026',    dashboard: 'dash-hr' },
+      admin: { username: 'admin_user', password: 'admin2026', dashboard: 'dash-admin' },
+      emp:   { username: 'emp_user',   password: 'emp2026',   dashboard: 'dash-emp' },
+    };
+
+    const successMessages = {
+      hr:    'Welcome, HR Manager! Redirecting to HR Dashboard...',
+      admin: 'Welcome, Administrator! Redirecting to Admin Panel...',
+      emp:   'Welcome! Redirecting to Employee Portal...',
+    };
+
+    function handleLogin(role, usernameId, passwordId, feedbackId) {
+      const username = document.getElementById(usernameId).value.trim();
+      const password = document.getElementById(passwordId).value;
+      const feedback = document.getElementById(feedbackId);
+      const creds    = credentials[role];
+
+      feedback.className = 'login-feedback';
+      feedback.textContent = '';
+
+      if (username === creds.username && password === creds.password) {
+        feedback.textContent  = '\u2705 ' + successMessages[role];
+        feedback.classList.add('success');
+
+        setTimeout(() => {
+          showDashboard(creds.dashboard);
+          feedback.className   = 'login-feedback';
+          feedback.textContent = '';
+          document.getElementById(passwordId).value = '';
+        }, 1200);
+      } else {
+        feedback.textContent = '\u274C Invalid credentials. Please try again.';
+        feedback.classList.add('error');
+        document.getElementById(passwordId).value = '';
+        document.getElementById(passwordId).focus();
+      }
+    }
+
+    document.getElementById('form-hr').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLogin('hr', 'hr-username', 'hr-password', 'fb-hr');
+    });
+
+    document.getElementById('form-admin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLogin('admin', 'admin-username', 'admin-password', 'fb-admin');
+    });
+
+    document.getElementById('form-emp').addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLogin('emp', 'emp-username', 'emp-password', 'fb-emp');
+    });
+
+    /* ─── Dashboard overlay ─── */
+    function showDashboard(id) {
+      const overlay = document.getElementById(id);
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // Focus the logout button for accessibility
+      overlay.querySelector('.dash-logout').focus();
+    }
+
+    function logout(id) {
+      const overlay = document.getElementById(id);
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      // Return focus to login section
+      document.getElementById('login').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ─── Keyboard: Escape closes dashboard ─── */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.dashboard-overlay.active').forEach(overlay => {
+          logout(overlay.id);
+        });
+      }
+    });
+
+    /* ─── Active nav link highlight on scroll ─── */
+    const sections   = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active && !active.classList.contains('nav-cta')) {
+            active.style.color = '#fff';
+          }
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+  </script>
+
+</body>
+</html>
